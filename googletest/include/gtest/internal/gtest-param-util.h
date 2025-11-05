@@ -374,13 +374,21 @@ class ValuesInIteratorRangeGenerator : public ParamGeneratorInterface<T> {
   const ContainerType container_;
 };  // class ValuesInIteratorRangeGenerator
 
+template <typename T>
+std::string canopy_to_string(T val)
+{
+  std::stringstream s;
+  s << val;
+  return s.str();
+}
+
 // INTERNAL IMPLEMENTATION - DO NOT USE IN USER CODE.
 //
 // Default parameterized test name generator, returns a string containing the
 // integer test parameter index.
 template <class ParamType>
 std::string DefaultParamName(const TestParamInfo<ParamType>& info) {
-  return std::to_string(info.index);
+  return canopy_to_string(info.index);
 }
 
 template <typename T = int>
